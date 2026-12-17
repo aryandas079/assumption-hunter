@@ -29,9 +29,7 @@ The plugins include the skill and a local MCP server. Install [uv](https://docs.
 
 ### Codex CLI
 
-Install the [Codex CLI](https://learn.chatgpt.com/docs/cli) and check that `codex --version` works in your terminal. On Windows with Node.js installed, you can install the CLI with `npm.cmd install -g @openai/codex`. Open a new PowerShell window after installation so it picks up your PATH.
-
-Then run:
+Run in your terminal:
 
 ```sh
 codex plugin marketplace add aryandas079/assumption-hunter
@@ -40,7 +38,9 @@ codex plugin add assumption-hunter@assumption-hunter-marketplace
 
 Open a new Codex session and type `$assumption-hunter`.
 
-If a Windows reinstall reports a cache access error, run `codex plugin list --marketplace assumption-hunter-marketplace --json`. If Assumption Hunter is installed and enabled, start a new session to use it. Before reinstalling or updating, exit other Codex sessions that use Assumption Hunter so Windows can release the cached files.
+Install the [Codex CLI](https://learn.chatgpt.com/docs/cli) and check that `codex --version` works in your terminal. On Windows with Node.js installed, you can install the CLI with `npm.cmd install -g @openai/codex`. Open a new PowerShell window after installation so it picks up your PATH.
+
+Having trouble on Windows? See Troubleshooting.
 
 ### Claude Code
 
@@ -96,6 +96,10 @@ uv run --locked --extra mcp pytest -q
 ```
 
 [Audit methodology](skills/assumption-hunter/references/methodology.md) · [Evidence policy](skills/assumption-hunter/references/evidence-policy.md) · [Evaluation cases](examples/evaluation.md)
+
+## Troubleshooting
+
+If a Windows reinstall reports a cache access error, run `codex plugin list --marketplace assumption-hunter-marketplace --json`. If Assumption Hunter is installed and enabled, start a new session to use it. Before reinstalling or updating, exit other Codex sessions that use Assumption Hunter so Windows can release the cached files.
 
 ## License
 
