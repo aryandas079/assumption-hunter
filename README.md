@@ -5,6 +5,24 @@
 
 Find the assumptions that could derail a plan, design, or research proposal. Assumption Hunter helps Codex and Claude Code cite evidence for each premise, flag the most consequential unknowns, and propose a test that could change the decision. Save snapshots to see what changes on the next audit.
 
+## What an audit looks like
+
+> Use Assumption Hunter to stress-test this plan. Cite the evidence for each critical premise and suggest the smallest test that could change our decision.
+
+Initial audit and ranking on the [synthetic receipt queue design](examples/receipt-queue.md) ([first snapshot](skills/assumption-hunter/assets/assumptions.example.json), `rank_assumptions.py`):
+
+1. **`ASM-001` — score `12.5` (`untested`, `critical, unresolved`)**: "Redelivery of the same invoice job creates at most one receipt per invoice."
+   - Evidence: cites `examples/receipt-queue.md:3-4`; no evidence recorded yet (`evidence: []`).
+   - Smallest test (`20 minutes`): Deliver the same synthetic invoice job twice in a staging fixture (staging queue, synthetic invoice, outgoing email disabled) and count receipt records; fails if the fixture contains more than one receipt for the invoice.
+2. **`ASM-002` — score `6` (`untested`)**: "The receipt worker drains a burst of 200 queued jobs in under ten minutes in staging."
+   - Evidence: cites `examples/receipt-queue.md:5`; no evidence recorded yet (`evidence: []`).
+   - Smallest test: Queue 200 synthetic jobs using a staging worker with the planned worker count and time the interval until the last successful completion; fails if the last job completes at or after ten minutes, or a job fails.
+
+Changes in the [updated snapshot](examples/updated.json) (`compare_snapshots.py`):
+
+- **`ASM-001`** — `evidence`, `falsification_test`, `status`, `uncertainty`: The staged redelivery record documents two receipts for the same invoice (`examples/receipt-queue.md:9-10`).
+- Status moved from `untested` to `contradicted`; triage score moved from `12.5` to `2.5`; critical unresolved flag cleared.
+
 ## Install
 
 The plugins include the skill and a local MCP server. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and make sure it is on your PATH before starting your host.
