@@ -97,7 +97,7 @@ uv run --locked --extra mcp ruff check .
 uv run --locked --extra mcp pytest -q
 ```
 
-[Audit methodology](skills/assumption-hunter/references/methodology.md) · [Evidence policy](skills/assumption-hunter/references/evidence-policy.md) · [Evaluation cases](examples/evaluation.md)
+[Audit methodology](skills/assumption-hunter/references/methodology.md) · [Evidence policy](skills/assumption-hunter/references/evidence-policy.md) · [Evaluation cases](examples/evaluation.md) · [Changelog](CHANGELOG.md)
 
 ## Troubleshooting
 
