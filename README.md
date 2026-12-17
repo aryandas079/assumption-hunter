@@ -97,6 +97,10 @@ uv run --locked --extra mcp ruff check .
 uv run --locked --extra mcp pytest -q
 ```
 
+Plugin manifests in `.claude-plugin/`, `.codex-plugin/`, and the repository root are maintained separately with no generator script: `.claude-plugin/marketplace.json` defines `assumption-hunter-marketplace` (`"source": "./"`).
+`.claude-plugin/plugin.json` configures Claude Code via `config/claude-mcp.json` (`${CLAUDE_PLUGIN_ROOT}`), and `.codex-plugin/plugin.json` configures Codex via `./skills/` and `config/codex-mcp.json`.
+Root `plugin.json` and `mcp.json` target the `agent-plugins.org` 1.0.0 schemas (`${PLUGIN_ROOT}` / `${PLUGIN_DATA}`), and `tests/test_mcp.py` tests `mcp.json`; the repo does not designate a single source manifest or document which host loads the root files.
+
 [Audit methodology](skills/assumption-hunter/references/methodology.md) · [Evidence policy](skills/assumption-hunter/references/evidence-policy.md) · [Evaluation cases](examples/evaluation.md) · [Changelog](CHANGELOG.md)
 
 ## Troubleshooting
